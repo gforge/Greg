@@ -39,6 +39,62 @@ test_that("Logistic model is equal to pure glm", {
                tolerance = 1e-4)
 })
 
+test_that("Ordinal orm model works with continuous and ordinal outcomes", {
+  orm_cont <- orm(x1 ~ x_bool_fact + x_multi_fact, data = cov)
+  res <- tidy(orm_cont)
+  expect_equal(nrow(res), length(coef(orm_cont)))
+  expect_false(any(is.na(res$std.error)))
+  expect_equal(unname(res$std.error),
+               unname(sqrt(diag(vcov(orm_cont, intercepts = "all")))))
+
+  res_ci <- tidy(orm_cont, conf.int = TRUE)
+  expect_false(any(is.na(res_ci$conf.low)))
+  expect_false(any(is.na(res_ci$conf.high)))
+  expect_equal(res_ci |> filter(term == "x_bool_fact=Yes") |> select(conf.low, conf.high) |> unlist() |> unname(),
+               unname(confint(orm_cont)["x_bool_fact=Yes", ]))
+
+  res_p <- tidy(orm_cont, .add_print_p_and_stat_values = TRUE)
+  expect_equal(nrow(res_p), length(coef(orm_cont)))
+  expect_false(any(is.na(res_p$statistic)))
+  expect_false(any(is.na(res_p$p.value)))
+
+  cov_ord <- cov |> mutate(y_ord = factor(sample(1:4, size = n(), replace = TRUE)))
+
+  orm_ord <- orm(y_ord ~ x1 + x_bool_fact, data = cov_ord)
+  lrm_ord <- lrm(y_ord ~ x1 + x_bool_fact, data = cov_ord)
+  expect_equal(tidy(orm_ord) |> select(estimate, std.error) |> as.matrix(),
+               tidy(lrm_ord) |> select(estimate, std.error) |> as.matrix(),
+               tolerance = 1e-4)
+
+  orm_mid <- orm_cont
+  orm_mid$var <- vcov(orm_cont)
+  res_mid <- tidy(orm_mid, conf.int = TRUE)
+  expect_equal(nrow(res_mid), length(coef(orm_mid)))
+  expect_equal(sum(!is.na(res_mid$std.error)), ncol(orm_mid$var))
+
+  res_mid_p <- tidy(orm_mid, .add_print_p_and_stat_values = TRUE)
+  expect_equal(nrow(res_mid_p), length(coef(orm_mid)))
+  slope_terms <- c("x_bool_fact=Yes", "x_multi_fact=Names", "x_multi_fact=Strange")
+  expect_true(all(is.na(res_mid_p |> filter(!(term %in% slope_terms)) |> pull(statistic))))
+  expect_false(any(is.na(res_mid_p |> filter(term %in% slope_terms) |> pull(statistic))))
+  expect_false(any(is.na(res_mid_p |> filter(term %in% slope_terms) |> pull(p.value))))
+
+  orm_sw <- orm(x1 ~ x_bool_fact + x_multi_fact, data = cov, penalty = 1, var.penalty = "sandwich")
+  res_sw <- tidy(orm_sw)
+  expect_equal(nrow(res_sw), length(coef(orm_sw)))
+  expect_false(any(is.na(res_sw$std.error)))
+  expect_equal(unname(res_sw$std.error),
+               unname(sqrt(diag(as.matrix(vcov(orm_sw, intercepts = "all"))))))
+
+  res_sw_ci <- tidy(orm_sw, conf.int = TRUE)
+  expect_false(any(is.na(res_sw_ci$conf.low)))
+  expect_false(any(is.na(res_sw_ci$conf.high)))
+
+  res_sw_p <- suppressWarnings(tidy(orm_sw, .add_print_p_and_stat_values = TRUE))
+  expect_equal(nrow(res_sw_p), length(coef(orm_sw)))
+  expect_false(any(is.na(res_sw_p$statistic)))
+  expect_false(any(is.na(res_sw_p$p.value)))
+})
 
 test_that("tidy.rms gives Wald confidence intervals for lrm", {
   fit <- lrm(fstatus ~ x1 + x_bool_fact + x_multi_fact, data = cov)
@@ -56,3 +112,4 @@ test_that("tidy.rms handles cph fits with missing data", {
   expect_equal(out$estimate, coef(fit), ignore_attr = TRUE)
   expect_false(any(is.na(out$conf.low)))
 })
+

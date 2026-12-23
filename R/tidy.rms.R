@@ -34,31 +34,46 @@ tidy.rms <- function(x,
                      exponentiate = FALSE,
                      ...,
                      .add_print_p_and_stat_values = getOption("Greg.tidy_add_p_and_stat_values", default = FALSE)) {
-  base_data <- tibble(term = names(coef(x)),
-                      estimate = coef(x),
-                      std.error = sqrt(diag(vcov(x))))
+  coefs <- coef(x)
+  vcov_info <- get_rms_vcov(x)
+  se_diag <- sqrt(diag(vcov_info$vcov))
+  std_error <- if (!is.null(names(se_diag)) && !is.null(names(coefs))) {
+    se_diag[names(coefs)]
+  } else {
+    se_diag
+  }
+  base_data <- tibble(term = names(coefs),
+                      estimate = coefs,
+                      std.error = std_error)
   if (conf.int) {
-    # rms >= 8 gives lrm fits the "glm" class, so confint() would dispatch to the
-    # profile-likelihood confint.glm(), which fails on rms objects. Use Wald CIs.
-    ci <- if (inherits(x, "lrm")) {
-      stats::confint.default(x, level = conf.level)
+    if (inherits(x, c("lrm", "orm"))) {
+      # Wald intervals. For orm, confint() does not cover all intercepts, and
+      # rms >= 8 gives lrm fits the "glm" class, so confint() would dispatch to
+      # the profile-likelihood confint.glm(), which fails on rms objects.
+      alpha <- (1 - conf.level) / 2
+      crit <- qnorm(c(alpha, 1 - alpha))
+      base_data$conf.low <- base_data$estimate + base_data$std.error * crit[1]
+      base_data$conf.high <- base_data$estimate + base_data$std.error * crit[2]
     } else {
-      confint(x, level = conf.level)
+      ci <- confint(x, level = conf.level)
+      base_data$conf.low <- ci[,1]
+      base_data$conf.high <- ci[,2]
     }
-    base_data$conf.low <- ci[,1]
-    base_data$conf.high <- ci[,2]
   }
   
   ret <- base_data |> 
     convert_value_to_term_and_factor(model_fit = x)
   
   if (.add_print_p_and_stat_values) {
-    print_tibble <- retrieve_rms_print_output_tibble(x) |> 
+    print_intercepts <- inherits(x, "orm") &&
+      vcov_info$has_all_intercepts &&
+      !length(attr(coefs, "intercepts"))
+    print_tibble <- retrieve_rms_print_output_tibble(x, print_intercepts = print_intercepts) |>
       dplyr::rename(p.value = starts_with("Pr("))
     
     ret <- dplyr::left_join(ret,
-                            print_tibble |> dplyr::select(column_term, factor, statistic, `p.value`),
-                            by = c("column_term", "factor"))
+                            print_tibble |> dplyr::select(term, column_term, factor, statistic, `p.value`),
+                            by = c("term", "column_term", "factor"))
     
     if (nrow(ret) != nrow(base_data)) {
       stop("Failed to interpret rms-regression print output")
@@ -95,6 +110,22 @@ tidy.rms <- function(x,
                   std.error,
                   statistic,
                   `p.value`)
+}
+
+get_rms_vcov <- function(x) {
+  if (!inherits(x, "orm")) {
+    return(list(vcov = vcov(x), has_all_intercepts = TRUE))
+  }
+
+  # orm's vcov() defaults to intercepts = "mid", returning only the middle intercept,
+  # and sandwich-penalized fits return a Matrix::dgeMatrix where base::diag() fails.
+  tryCatch(
+    {
+      v <- as.matrix(vcov(x, intercepts = "all"))
+      list(vcov = v, has_all_intercepts = ncol(v) == length(coef(x)))
+    },
+    error = function(e) list(vcov = as.matrix(vcov(x)), has_all_intercepts = FALSE)
+  )
 }
 
 wrap_unsafe_function <- function(ns, name) 
@@ -213,7 +244,9 @@ find_best_end_match <- function(needle, haystack) {
 # Not used - parts borrowed from https://stackoverflow.com/questions/47724189/extract-all-model-statistics-from-rms-fits
 #' @importFrom dplyr everything
 #' @importFrom tidyr separate
-retrieve_rms_print_output_tibble <- function(x, precision = getOption("Greg.rms_print_value_precision", default = 6e1)) {
+retrieve_rms_print_output_tibble <- function(x,
+                                             precision = getOption("Greg.rms_print_value_precision", default = 6e1),
+                                             print_intercepts = FALSE) {
   # remember old number formatting function
   # (which would round and transforms p-values to formats like "<0.01")
   old_format_np = rms::formatNP
@@ -233,8 +266,14 @@ retrieve_rms_print_output_tibble <- function(x, precision = getOption("Greg.rms_
   })
   
   # actually print the data and capture it
-  print_out = capture.output(print(x)) |> 
-    str_trim() |> 
+  print_out = capture.output(
+    if (inherits(x, "orm")) {
+      print(x, intercepts = print_intercepts)
+    } else {
+      print(x)
+    }
+  ) |>
+    str_trim() |>
     purrr::discard(\(x) x == "")
   
   
