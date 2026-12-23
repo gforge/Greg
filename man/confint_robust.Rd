@@ -33,8 +33,8 @@ or not. Defaults to FALSE. According to Cribari-Nieto and Lima's study from
 }
 \value{
 \code{matrix} A matrix (or vector) with columns giving lower and
- upper confidence limits for each parameter. These will be labelled as
- (1-level)/2 and 1 - (1-level)/2 in % (by default 2.5% and 97.5%).
+upper confidence limits for each parameter. These will be labelled as
+(1-level)/2 and 1 - (1-level)/2 in \% (by default 2.5\% and 97.5\%).
 }
 \description{
 The confint.lm uses the t-distribution as the default
@@ -53,9 +53,9 @@ confint_robust(fit, HC_type = "HC4m")
 }
 \references{
 {
- F. Cribari-Neto and M. da G. A. Lima,
- "Heteroskedasticity-consistent interval estimators",
- Journal of Statistical Computation and Simulation,
- vol. 79, no. 6, pp. 787-803, 2009 (\doi{10.1080/00949650801935327})
+F. Cribari-Neto and M. da G. A. Lima,
+"Heteroskedasticity-consistent interval estimators",
+Journal of Statistical Computation and Simulation,
+vol. 79, no. 6, pp. 787-803, 2009 (\doi{10.1080/00949650801935327})
 }
 }

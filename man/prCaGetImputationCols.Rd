@@ -27,17 +27,17 @@ is supported by the function.}
 Function for retrieving the imputation arguments
 }
 \seealso{
-Other printCrudeAndAdjusted functions: 
-\code{\link{prCaAddRefAndStat}()},
-\code{\link{prCaAddReference}()},
-\code{\link{prCaAddUserReferences}()},
-\code{\link{prCaGetRowname}()},
-\code{\link{prCaGetVnStats}()},
-\code{\link{prCaPrepareCrudeAndAdjusted}()},
-\code{\link{prCaReorder}()},
-\code{\link{prCaReorderReferenceDescribe}()},
-\code{\link{prCaSelectAndOrderVars}()},
-\code{\link{prCaSetRownames}()}
+Other printCrudeAndAdjusted functions:
+\code{\link[=prCaAddRefAndStat]{prCaAddRefAndStat()}},
+\code{\link[=prCaAddReference]{prCaAddReference()}},
+\code{\link[=prCaAddUserReferences]{prCaAddUserReferences()}},
+\code{\link[=prCaGetRowname]{prCaGetRowname()}},
+\code{\link[=prCaGetVnStats]{prCaGetVnStats()}},
+\code{\link[=prCaPrepareCrudeAndAdjusted]{prCaPrepareCrudeAndAdjusted()}},
+\code{\link[=prCaReorder]{prCaReorder()}},
+\code{\link[=prCaReorderReferenceDescribe]{prCaReorderReferenceDescribe()}},
+\code{\link[=prCaSelectAndOrderVars]{prCaSelectAndOrderVars()}},
+\code{\link[=prCaSetRownames]{prCaSetRownames()}}
 }
 \concept{printCrudeAndAdjusted functions}
 \keyword{internal}

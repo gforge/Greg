@@ -43,9 +43,9 @@ makes the function both run faster and the data presentation more concise.}
 }
 \value{
 Returns a matrix with the columns:
-  \code{c("Crude", "2.5 \%", "97.5 \%", "Adjusted", "2.5 \%", "97.5 \%")}.
-  The row order is not changed from the original model. The percentages can vary depending
-  on the set level.
+\code{c("Crude", "2.5 \%", "97.5 \%", "Adjusted", "2.5 \%", "97.5 \%")}.
+The row order is not changed from the original model. The percentages can vary depending
+on the set level.
 }
 \description{
 This function is used for getting the adjusted and unadjusted values
@@ -103,8 +103,8 @@ print(data_matrix)
 \seealso{
 \code{\link{printCrudeAndAdjustedModel}()}
 
-Other crudeAndAdjusted functions: 
-\code{\link{printCrudeAndAdjustedModel}()}
+Other crudeAndAdjusted functions:
+\code{\link[=printCrudeAndAdjustedModel]{printCrudeAndAdjustedModel()}}
 }
 \concept{crudeAndAdjusted functions}
 \keyword{internal}

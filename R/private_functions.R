@@ -280,7 +280,7 @@ prGetModelVariables <- function(model,
 #'  no missing and there is only one variable then it is most sane to only show
 #'  one option as the other one will just be a complement to the first. For instance
 #'  sex - if you know gender then automatically you know the distribution of the
-#'  other sex as it's 100 \% - other \%.
+#'  other sex as it's 100 % - other %.
 #' @param continuous_fn A function for describing continuous variables
 #'  defaults to \code{\link[Gmisc]{describeMean}()}
 #' @param prop_fn A function for describing proportions, defaults to
@@ -289,7 +289,7 @@ prGetModelVariables <- function(model,
 #'  \code{\link[Gmisc]{describeFactors}()}
 #' @param percentage_sign If you want to suppress the percentage sign you
 #'  can set this variable to FALSE. You can also choose something else that
-#'  the default \% if you so wish by setting this variable.
+#'  the default % if you so wish by setting this variable.
 #' @return A matrix or a vector depending on the settings
 #'
 #' TODO: Use the Gmisc function instead of this copy

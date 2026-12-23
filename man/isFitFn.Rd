@@ -14,10 +14,10 @@ isFitLogit(fit)
 }
 \value{
 \code{boolean} Returns \code{TRUE} if the object is of that type
- otherwise it returns \code{FALSE}.
+otherwise it returns \code{FALSE}.
 }
 \description{
-The \emph{isFitCoxPH} A simple check if object inherits either 
+The \emph{isFitCoxPH} A simple check if object inherits either
 "coxph" or "crr" class indicating
 that it is a survival function.
 }

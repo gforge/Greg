@@ -23,7 +23,7 @@ the returned values.}
 }
 \value{
 \code{matrix} Returns a n x 3 matrix where the n equals the number
- of variables.
+of variables.
 }
 \description{
 These are functions that get the estimates and the confidence intervals.

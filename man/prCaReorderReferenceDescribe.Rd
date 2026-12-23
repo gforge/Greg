@@ -64,17 +64,17 @@ This is a wrapper function around some more basic functions that
 \code{\link{printCrudeAndAdjustedModel}()} uses.
 }
 \seealso{
-Other printCrudeAndAdjusted functions: 
-\code{\link{prCaAddRefAndStat}()},
-\code{\link{prCaAddReference}()},
-\code{\link{prCaAddUserReferences}()},
-\code{\link{prCaGetImputationCols}()},
-\code{\link{prCaGetRowname}()},
-\code{\link{prCaGetVnStats}()},
-\code{\link{prCaPrepareCrudeAndAdjusted}()},
-\code{\link{prCaReorder}()},
-\code{\link{prCaSelectAndOrderVars}()},
-\code{\link{prCaSetRownames}()}
+Other printCrudeAndAdjusted functions:
+\code{\link[=prCaAddRefAndStat]{prCaAddRefAndStat()}},
+\code{\link[=prCaAddReference]{prCaAddReference()}},
+\code{\link[=prCaAddUserReferences]{prCaAddUserReferences()}},
+\code{\link[=prCaGetImputationCols]{prCaGetImputationCols()}},
+\code{\link[=prCaGetRowname]{prCaGetRowname()}},
+\code{\link[=prCaGetVnStats]{prCaGetVnStats()}},
+\code{\link[=prCaPrepareCrudeAndAdjusted]{prCaPrepareCrudeAndAdjusted()}},
+\code{\link[=prCaReorder]{prCaReorder()}},
+\code{\link[=prCaSelectAndOrderVars]{prCaSelectAndOrderVars()}},
+\code{\link[=prCaSetRownames]{prCaSetRownames()}}
 }
 \concept{printCrudeAndAdjusted functions}
 \keyword{internal}

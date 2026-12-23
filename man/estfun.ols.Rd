@@ -16,7 +16,7 @@ matrix A matrix containing the empirical estimating functions.
 }
 \description{
 As missing data is handled a little different for the \code{\link[rms]{ols}}
-than for the \code{\link[stats]{lm}} we need to change the 
+than for the \code{\link[stats]{lm}} we need to change the
 \code{\link[sandwich]{estfun}} to work with the \code{\link[rms]{ols}()}.
 }
 \details{

@@ -21,10 +21,10 @@ with the \code{var_select} argument.}
 }
 \value{
 \code{list} Returns a list with each element has the corresponding
- variable name and a subsequent list with the parameters \code{no_rows}
- and \code{location} indiciting the number of rows corresponding to that
- element and where those rows are located. For factors the list also contains
- \code{lvls} and \code{no_lvls}.
+variable name and a subsequent list with the parameters \code{no_rows}
+and \code{location} indiciting the number of rows corresponding to that
+element and where those rows are located. For factors the list also contains
+\code{lvls} and \code{no_lvls}.
 }
 \description{
 As both the \code{\link{getCrudeAndAdjustedModelData}()} and the

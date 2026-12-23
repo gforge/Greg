@@ -117,7 +117,7 @@ originally intended to be interpreted as \%. The default for \code{coef_change} 
 have "diff", that gives the absolute difference in the coefficient.
 The \code{name} provides the column name, the \code{out_str} should be a string
 that is compatible with \code{\link[base]{sprintf}()} and also contains an argument
-for accepting a float value, e.g. "%.0f%%" is used by default iun the coef_change
+for accepting a float value, e.g. "\%.0f\%\%" is used by default iun the coef_change
 column. The \code{digits} can be used if you are not using the \code{out_str}
 argument, it simply specifies the number of digits to show. See the example
 for how for a working example.
@@ -137,7 +137,7 @@ or the \code{cgroup} in the \code{cbind} but a vector with names then use this a
 }
 \value{
 \code{matrix} Returns a matrix of class printCrudeAndAdjusted that
- has a default print method associated with
+has a default print method associated with
 }
 \description{
 Prints table for a fitted object. It prints by default a latex table but can
@@ -316,8 +316,8 @@ rbind(Miles = mpg_model, Weight = wt_model) |>
 \seealso{
 \code{\link[Hmisc]{latex}()} for details.
 
-Other crudeAndAdjusted functions: 
-\code{\link{getCrudeAndAdjustedModelData}()}
+Other crudeAndAdjusted functions:
+\code{\link[=getCrudeAndAdjustedModelData]{getCrudeAndAdjustedModelData()}}
 }
 \concept{crudeAndAdjusted functions}
 \keyword{internal}

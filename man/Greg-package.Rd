@@ -8,7 +8,7 @@
 \description{
 This package provides utilities that streamline working with regression
 models. Standard regression output offers a wealth of information, but for
-publication—especially in journals such as *NEJM* and *BMJ*—results often
+publication—especially in journals such as \emph{NEJM} and \emph{BMJ}—results often
 need additional simplification. The functions here help you get there.
 }
 \section{Output functions}{
@@ -27,7 +27,7 @@ for comparing models (e.g., patient subsets or different regression types).
 
 
 Cox models sometimes violate proportional-hazards assumptions. When the
-`tt()` approach becomes unwieldy on large data sets, you can time-split the
+\code{tt()} approach becomes unwieldy on large data sets, you can time-split the
 data and use start time as an interaction term. See
 \code{\link{timeSplitter}()} and \code{vignette("timeSplitter")}.
 }
@@ -52,7 +52,8 @@ to share—please let me know.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{http://gforge.se}
+  \item \url{https://gforge.se}
+  \item \url{https://github.com/gforge/Greg}
   \item Report bugs at \url{https://github.com/gforge/Greg/issues}
 }
 

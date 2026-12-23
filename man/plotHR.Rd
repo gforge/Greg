@@ -117,7 +117,7 @@ upper case letter. A value of "n" suppresses the box.}
 
 \item{...}{Any additional values that are to be sent to the plot() function}
 
-\item{x}{Sent the `plotHR` object to plot}
+\item{x}{Sent the \code{plotHR} object to plot}
 
 \item{y}{Ignored in plot}
 }

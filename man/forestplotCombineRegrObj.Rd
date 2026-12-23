@@ -39,8 +39,8 @@ if exp() and the confidence interval 0.}
 
 \item{digits}{Number of digits to use for the estimate output}
 
-\item{post_process_data}{A function that takes the data frame just prior to calling `forestplot`
-and allows you to manipulate it. Primarily used for changing the `column_label`
+\item{post_process_data}{A function that takes the data frame just prior to calling \code{forestplot}
+and allows you to manipulate it. Primarily used for changing the \code{column_label}
 that has the names shown in the final plot.}
 
 \item{is.summary}{A vector indicating by \code{TRUE}/\code{FALSE} if
@@ -109,7 +109,7 @@ list(fit1, fit2) |>
 par(org.par)
 }
 \seealso{
-Other forestplot wrappers: 
-\code{\link{forestplotRegrObj}()}
+Other forestplot wrappers:
+\code{\link[=forestplotRegrObj]{forestplotRegrObj()}}
 }
 \concept{forestplot wrappers}

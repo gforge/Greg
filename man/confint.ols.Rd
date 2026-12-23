@@ -20,9 +20,9 @@ parameters are considered.}
 }
 \value{
 A matrix (or vector) with columns giving lower
- and upper confidence limits for each parameter. These
- will be labelled as (1-level)/2 and 1 - (1-level)/2
- in % (by default 2.5% and 97.5%).
+and upper confidence limits for each parameter. These
+will be labelled as (1-level)/2 and 1 - (1-level)/2
+in \% (by default 2.5\% and 97.5\%).
 }
 \description{
 This function checks that there is a \code{df.residual}

@@ -20,7 +20,7 @@
 #'  would give a value of \code{> -1000} for a value of 1001. This gives
 #'  a prettier table when you have very wide confidence intervals.
 #' @param sprintf_ci_str A string according to \code{\link{sprintf}()} to
-#'  write the confidence interval where the first \%s is the lower and
+#'  write the confidence interval where the first %s is the lower and
 #'  the second the upper. You can choose to set this through setting the option
 #'  \code{sprintf_ci_str}, e.g. \code{options(sprintf_ci_str = "\%s - \%s")}.
 #' @param add_references True if it should use the data set to look for
@@ -65,7 +65,7 @@
 #'  the elements \code{type}, \code{name}, \code{out_str}, and/or \code{digits}.
 #'  The \code{type} can for \code{coef_change}/\code{variance.impute} be either
 #'  "percent" or "ratio", note that \code{variance.inflation.impute} was not
-#'  originally intended to be interpreted as \%. The default for \code{coef_change} is to
+#'  originally intended to be interpreted as %. The default for \code{coef_change} is to
 #'  have "diff", that gives the absolute difference in the coefficient.
 #'  The \code{name} provides the column name, the \code{out_str} should be a string
 #'  that is compatible with \code{\link[base]{sprintf}()} and also contains an argument

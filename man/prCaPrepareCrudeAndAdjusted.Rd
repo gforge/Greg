@@ -24,17 +24,17 @@ changes the number of cols into 4 where the upper and lower CI
 meet in one string column
 }
 \seealso{
-Other printCrudeAndAdjusted functions: 
-\code{\link{prCaAddRefAndStat}()},
-\code{\link{prCaAddReference}()},
-\code{\link{prCaAddUserReferences}()},
-\code{\link{prCaGetImputationCols}()},
-\code{\link{prCaGetRowname}()},
-\code{\link{prCaGetVnStats}()},
-\code{\link{prCaReorder}()},
-\code{\link{prCaReorderReferenceDescribe}()},
-\code{\link{prCaSelectAndOrderVars}()},
-\code{\link{prCaSetRownames}()}
+Other printCrudeAndAdjusted functions:
+\code{\link[=prCaAddRefAndStat]{prCaAddRefAndStat()}},
+\code{\link[=prCaAddReference]{prCaAddReference()}},
+\code{\link[=prCaAddUserReferences]{prCaAddUserReferences()}},
+\code{\link[=prCaGetImputationCols]{prCaGetImputationCols()}},
+\code{\link[=prCaGetRowname]{prCaGetRowname()}},
+\code{\link[=prCaGetVnStats]{prCaGetVnStats()}},
+\code{\link[=prCaReorder]{prCaReorder()}},
+\code{\link[=prCaReorderReferenceDescribe]{prCaReorderReferenceDescribe()}},
+\code{\link[=prCaSelectAndOrderVars]{prCaSelectAndOrderVars()}},
+\code{\link[=prCaSetRownames]{prCaSetRownames()}}
 }
 \concept{printCrudeAndAdjusted functions}
 \keyword{internal}

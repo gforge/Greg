@@ -121,18 +121,19 @@ Warning: The glm is not fully tested.}
 
 \item{postprocess_estimates.fn}{A function that takes the regression outputs and returns
 the same data with modifications. The input columns are:
-
-* `Rowname`
-* `Coef`
-* `Lower`
-* `Upper`
-* `Sort`}
+\itemize{
+\item \code{Rowname}
+\item \code{Coef}
+\item \code{Lower}
+\item \code{Upper}
+\item \code{Sort}
+}}
 
 \item{rowname}{The name of the variables}
 
-\item{ci.txt}{The text above the confidence interval, defaults to `"CI"`}
+\item{ci.txt}{The text above the confidence interval, defaults to \code{"CI"}}
 
-\item{ci.glue}{The string used for [glue::glue()] the `lower` and `higher`
+\item{ci.glue}{The string used for \code{\link[glue:glue]{glue::glue()}} the \code{lower} and \code{higher}
 confidence intervals together.}
 
 \item{digits}{The number of digits to round presented values to}
@@ -221,7 +222,7 @@ list("Frist model" = fit1, "Second model"  = fit2) |>
 par(org.par)
 }
 \seealso{
-Other forestplot wrappers: 
-\code{\link{forestplotCombineRegrObj}()}
+Other forestplot wrappers:
+\code{\link[=forestplotCombineRegrObj]{forestplotCombineRegrObj()}}
 }
 \concept{forestplot wrappers}

@@ -37,8 +37,8 @@ entire dataset by setting this variable. See detailed description below.}
 }
 \value{
 \code{data.frame} with the split data. The starting time for each period
- is named \code{Start_time} and the ending time is called \code{Stop_time}. Note
- that the resulting event_var will now contain the time-splitted eventvar.
+is named \code{Start_time} and the ending time is called \code{Stop_time}. Note
+that the resulting event_var will now contain the time-splitted eventvar.
 }
 \description{
 If we have a violation of the cox proprtional hazards assumption we need to

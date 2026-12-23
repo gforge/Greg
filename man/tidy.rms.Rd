@@ -15,7 +15,7 @@
 )
 }
 \arguments{
-\item{x}{An rms model, e.g. [`rms::cph()`], [`rms::lrm()`]}
+\item{x}{An rms model, e.g. \code{\link[rms:cph]{rms::cph()}}, \code{\link[rms:lrm]{rms::lrm()}}}
 
 \item{conf.int}{Logical indicating whether or not to include a confidence
 interval in the tidied output. Defaults to \code{FALSE}.}
@@ -43,29 +43,31 @@ will be ignored.
 }}
 
 \item{.add_print_p_and_stat_values}{For estimating print values there is a workaround that
-relies on capturing output from the `print(x)` and is not considered safe.}
+relies on capturing output from the \code{print(x)} and is not considered safe.}
 }
 \value{
 A tibble::tibble() with columns:
-- `term` The name of the regression term.
-- `factor` The factor if the term is a character/factor term.
-- `column_term` The full name as in the original input data
-- `estimate`	The estimated value of the regression term.
-- `conf.high`	Upper bound on the confidence interval for the estimate.c
-- `conf.low`	Lower bound on the confidence interval for the estimate.
-- `p.value` The two-sided p-value associated with the observed statistic.
-- `statistic` The value of a statistic to use in a hypothesis that the regression term is non-zero.
-- `std.error` The standard error of the regression term.
+\itemize{
+\item \code{term} The name of the regression term.
+\item \code{factor} The factor if the term is a character/factor term.
+\item \code{column_term} The full name as in the original input data
+\item \code{estimate}	The estimated value of the regression term.
+\item \code{conf.high}	Upper bound on the confidence interval for the estimate.c
+\item \code{conf.low}	Lower bound on the confidence interval for the estimate.
+\item \code{p.value} The two-sided p-value associated with the observed statistic.
+\item \code{statistic} The value of a statistic to use in a hypothesis that the regression term is non-zero.
+\item \code{std.error} The standard error of the regression term.
+}
 }
 \description{
-Tidy summarizes information about the components of a model. A model component 
-might be a single term in a regressions. Exactly what tidy considers to be a model 
-component varies across models but is usually self-evident. If a model has several 
+Tidy summarizes information about the components of a model. A model component
+might be a single term in a regressions. Exactly what tidy considers to be a model
+component varies across models but is usually self-evident. If a model has several
 distinct types of components, you will need to specify which components to return.
 }
 \details{
-This is a quick fix for addressing the lack of `rms`-compatibility with the `broom`
-package, see [broom issue 30](https://github.com/tidymodels/broom/issues/30).
+This is a quick fix for addressing the lack of \code{rms}-compatibility with the \code{broom}
+package, see \href{https://github.com/tidymodels/broom/issues/30}{broom issue 30}.
 }
 \examples{
 library(rms)

@@ -53,89 +53,109 @@ import(forestplot)
 import(htmlTable)
 import(parallel)
 import(utils)
-importFrom(Epi,Lexis)
-importFrom(Epi,cal.yr)
-importFrom(Epi,splitLexis)
-importFrom(Gmisc,copyAllNewAttributes)
-importFrom(Gmisc,describeFactors)
-importFrom(Gmisc,describeMean)
-importFrom(Gmisc,fastDoCall)
-importFrom(Gmisc,getDescriptionStatsBy)
-importFrom(Gmisc,insertRowAndKeepAttr)
-importFrom(Hmisc,label)
-importFrom(Hmisc,latex)
-importFrom(Hmisc,latexTranslate)
+importFrom(Epi,
+  Lexis,
+  cal.yr,
+  splitLexis
+)
+importFrom(Gmisc,
+  copyAllNewAttributes,
+  describeFactors,
+  describeMean,
+  fastDoCall,
+  getDescriptionStatsBy,
+  insertRowAndKeepAttr
+)
+importFrom(Hmisc,
+  label,
+  latex,
+  latexTranslate
+)
 importFrom(broom,tidy)
-importFrom(dplyr,across)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,case_when)
-importFrom(dplyr,everything)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,if_else)
-importFrom(dplyr,matches)
-importFrom(dplyr,mutate)
-importFrom(dplyr,one_of)
-importFrom(dplyr,row_number)
+importFrom(dplyr,
+  across,
+  bind_rows,
+  case_when,
+  everything,
+  filter,
+  group_by,
+  if_else,
+  matches,
+  mutate,
+  one_of,
+  row_number
+)
 importFrom(glue,glue)
 importFrom(grDevices,grey)
-importFrom(graphics,axTicks)
-importFrom(graphics,axis)
-importFrom(graphics,box)
-importFrom(graphics,lines)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,polygon)
+importFrom(graphics,
+  axTicks,
+  axis,
+  box,
+  lines,
+  par,
+  plot,
+  polygon
+)
 importFrom(htmlTable,txtRound)
-importFrom(knitr,asis_output)
-importFrom(knitr,knit_print)
+importFrom(knitr,
+  asis_output,
+  knit_print
+)
 importFrom(methods,setClass)
 importFrom(nlme,intervals)
 importFrom(purrr,pluck)
 importFrom(rlang,as_name)
-importFrom(rms,bootcov)
-importFrom(rms,contrast)
-importFrom(rms,ols)
-importFrom(rms,ols.influence)
-importFrom(rms,robcov)
-importFrom(sandwich,bread)
-importFrom(sandwich,estfun)
-importFrom(sandwich,vcovHC)
-importFrom(sandwich,vcovHC.default)
-importFrom(stats,AIC)
-importFrom(stats,anova)
-importFrom(stats,as.formula)
-importFrom(stats,coef)
-importFrom(stats,confint)
-importFrom(stats,family)
-importFrom(stats,fivenum)
-importFrom(stats,formula)
-importFrom(stats,frequency)
-importFrom(stats,get_all_vars)
-importFrom(stats,hatvalues)
-importFrom(stats,is.ts)
-importFrom(stats,median)
-importFrom(stats,model.frame)
-importFrom(stats,model.matrix)
-importFrom(stats,model.offset)
-importFrom(stats,na.omit)
-importFrom(stats,na.pass)
-importFrom(stats,naresid)
-importFrom(stats,predict)
-importFrom(stats,qnorm)
-importFrom(stats,qt)
-importFrom(stats,quantile)
-importFrom(stats,residuals)
-importFrom(stats,start)
-importFrom(stats,terms)
-importFrom(stats,ts)
-importFrom(stats,update)
-importFrom(stats,vcov)
-importFrom(stats,weights)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_split)
-importFrom(stringr,str_trim)
+importFrom(rms,
+  bootcov,
+  contrast,
+  ols,
+  ols.influence,
+  robcov
+)
+importFrom(sandwich,
+  bread,
+  estfun,
+  vcovHC,
+  vcovHC.default
+)
+importFrom(stats,
+  AIC,
+  anova,
+  as.formula,
+  coef,
+  confint,
+  family,
+  fivenum,
+  formula,
+  frequency,
+  get_all_vars,
+  hatvalues,
+  is.ts,
+  median,
+  model.frame,
+  model.matrix,
+  model.offset,
+  na.omit,
+  na.pass,
+  naresid,
+  predict,
+  qnorm,
+  qt,
+  quantile,
+  residuals,
+  start,
+  terms,
+  ts,
+  update,
+  vcov,
+  weights
+)
+importFrom(stringr,
+  str_detect,
+  str_replace,
+  str_split,
+  str_trim
+)
 importFrom(tibble,tibble)
 importFrom(tidyr,separate)
 importFrom(tidyselect,starts_with)

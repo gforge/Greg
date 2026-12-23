@@ -24,17 +24,17 @@ prCaSetRownames(reordered_groups, var_order, rowname.fn, use_labels, ds)
 Sets the rownames of the reordered_groups
 }
 \seealso{
-Other printCrudeAndAdjusted functions: 
-\code{\link{prCaAddRefAndStat}()},
-\code{\link{prCaAddReference}()},
-\code{\link{prCaAddUserReferences}()},
-\code{\link{prCaGetImputationCols}()},
-\code{\link{prCaGetRowname}()},
-\code{\link{prCaGetVnStats}()},
-\code{\link{prCaPrepareCrudeAndAdjusted}()},
-\code{\link{prCaReorder}()},
-\code{\link{prCaReorderReferenceDescribe}()},
-\code{\link{prCaSelectAndOrderVars}()}
+Other printCrudeAndAdjusted functions:
+\code{\link[=prCaAddRefAndStat]{prCaAddRefAndStat()}},
+\code{\link[=prCaAddReference]{prCaAddReference()}},
+\code{\link[=prCaAddUserReferences]{prCaAddUserReferences()}},
+\code{\link[=prCaGetImputationCols]{prCaGetImputationCols()}},
+\code{\link[=prCaGetRowname]{prCaGetRowname()}},
+\code{\link[=prCaGetVnStats]{prCaGetVnStats()}},
+\code{\link[=prCaPrepareCrudeAndAdjusted]{prCaPrepareCrudeAndAdjusted()}},
+\code{\link[=prCaReorder]{prCaReorder()}},
+\code{\link[=prCaReorderReferenceDescribe]{prCaReorderReferenceDescribe()}},
+\code{\link[=prCaSelectAndOrderVars]{prCaSelectAndOrderVars()}}
 }
 \concept{printCrudeAndAdjusted functions}
 \keyword{internal}

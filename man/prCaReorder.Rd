@@ -16,25 +16,25 @@ prCaReorder(mtrx2reorder, var_order, order)
 }
 \value{
 \code{matrix} Returns the \code{mtrx2reorder} rearranged with the
- attribute "greps" for the greps from \code{\link{prCaSelectAndOrderVars}}
- and the attribute "var_order" for the new var_order
+attribute "greps" for the greps from \code{\link{prCaSelectAndOrderVars}}
+and the attribute "var_order" for the new var_order
 }
 \description{
 Uses the \code{\link{prCaSelectAndOrderVars}} for finding the
 orders according to the \code{order} argument.
 }
 \seealso{
-Other printCrudeAndAdjusted functions: 
-\code{\link{prCaAddRefAndStat}()},
-\code{\link{prCaAddReference}()},
-\code{\link{prCaAddUserReferences}()},
-\code{\link{prCaGetImputationCols}()},
-\code{\link{prCaGetRowname}()},
-\code{\link{prCaGetVnStats}()},
-\code{\link{prCaPrepareCrudeAndAdjusted}()},
-\code{\link{prCaReorderReferenceDescribe}()},
-\code{\link{prCaSelectAndOrderVars}()},
-\code{\link{prCaSetRownames}()}
+Other printCrudeAndAdjusted functions:
+\code{\link[=prCaAddRefAndStat]{prCaAddRefAndStat()}},
+\code{\link[=prCaAddReference]{prCaAddReference()}},
+\code{\link[=prCaAddUserReferences]{prCaAddUserReferences()}},
+\code{\link[=prCaGetImputationCols]{prCaGetImputationCols()}},
+\code{\link[=prCaGetRowname]{prCaGetRowname()}},
+\code{\link[=prCaGetVnStats]{prCaGetVnStats()}},
+\code{\link[=prCaPrepareCrudeAndAdjusted]{prCaPrepareCrudeAndAdjusted()}},
+\code{\link[=prCaReorderReferenceDescribe]{prCaReorderReferenceDescribe()}},
+\code{\link[=prCaSelectAndOrderVars]{prCaSelectAndOrderVars()}},
+\code{\link[=prCaSetRownames]{prCaSetRownames()}}
 }
 \concept{printCrudeAndAdjusted functions}
 \keyword{internal}
