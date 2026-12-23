@@ -338,7 +338,7 @@ test_that("Check how the mapping of rows work", {
   ds <- structure(list(
     y = c(1L, 0L, 0L, 1L, 0L, 0L, 0L, 0L, 1L, 0L),
     x1 = structure(c(4L, 4L, 4L, 2L, 1L, 3L, 1L, 1L, 1L, 4L),
-      .Label = c(
+      levels = c(
         "A",
         "B", "C", "D"
       ), class = "factor"
@@ -347,14 +347,14 @@ test_that("Check how the mapping of rows work", {
       1L, 1L,
       2L, 1L, 1L, 2L, 2L, 2L, 1L, 1L
     ),
-    .Label = c("No", "Yes"), class = "factor"
+    levels = c("No", "Yes"), class = "factor"
     ),
     x3 = structure(c(2L, 1L, 1L, 2L, 1L, 2L, 2L, 1L, 2L, 2L),
-      .Label = c("No", "Yes"),
+      levels = c("No", "Yes"),
       class = "factor"
     )
   ),
-  .Names = c("y", "x1", "x2", "x3"),
+  names = c("y", "x1", "x2", "x3"),
   row.names = c(NA, 10L), class = "data.frame"
   )
   out <- prMapVariable2Name(

@@ -11,7 +11,7 @@ Description: Methods for manipulating regression models and for describing these
   package, a function for adding non-linearities to a model, and a wrapper around the 'Epi' package's Lexis() functions for
   time-splitting a dataset when modeling non-proportional hazards in Cox regressions.
 License: GPL (>= 3)
-URL: http://gforge.se
+URL: https://gforge.se, https://github.com/gforge/Greg
 BugReports: https://github.com/gforge/Greg/issues
 Biarch: yes
 Encoding: UTF-8
@@ -27,6 +27,7 @@ Imports:
     knitr,
     methods,
     nlme,
+    parallel,
     purrr,
     rlang,
     rms,
@@ -47,7 +48,6 @@ Suggests:
     cmprsk,
     survival,
     ggplot2,
-    parallel,
     rmarkdown,
     rmeta,
     tidyverse
