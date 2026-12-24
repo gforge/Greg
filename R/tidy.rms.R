@@ -37,14 +37,20 @@ tidy.rms <- function(x,
   coefs <- coef(x)
   vcov_info <- get_rms_vcov(x)
   se_diag <- sqrt(diag(vcov_info$vcov))
-  std_error <- if (!is.null(names(se_diag)) && !is.null(names(coefs))) {
-    se_diag[names(coefs)]
-  } else {
-    se_diag
+  if (!is.null(names(se_diag)) && !is.null(names(coefs))) {
+    missing_terms <- setdiff(names(coefs), names(se_diag))
+    if (!vcov_info$has_all_intercepts) {
+      missing_terms <- setdiff(missing_terms, names(coefs)[seq_len(x$non.slopes)])
+    }
+    if (length(missing_terms)) {
+      stop("No variance in vcov() for the coefficient(s): ",
+           paste(missing_terms, collapse = ", "))
+    }
+    se_diag <- se_diag[names(coefs)]
   }
   base_data <- tibble(term = names(coefs),
                       estimate = coefs,
-                      std.error = std_error)
+                      std.error = se_diag)
   if (conf.int) {
     if (inherits(x, c("lrm", "orm"))) {
       # Wald intervals. For orm, confint() does not cover all intercepts, and
@@ -114,18 +120,21 @@ tidy.rms <- function(x,
 
 get_rms_vcov <- function(x) {
   if (!inherits(x, "orm")) {
-    return(list(vcov = vcov(x), has_all_intercepts = TRUE))
+    return(list(vcov = as.matrix(vcov(x)), has_all_intercepts = TRUE))
   }
 
   # orm's vcov() defaults to intercepts = "mid", returning only the middle intercept,
   # and sandwich-penalized fits return a Matrix::dgeMatrix where base::diag() fails.
-  tryCatch(
-    {
-      v <- as.matrix(vcov(x, intercepts = "all"))
-      list(vcov = v, has_all_intercepts = ncol(v) == length(coef(x)))
-    },
-    error = function(e) list(vcov = as.matrix(vcov(x)), has_all_intercepts = FALSE)
-  )
+  # A stored $var that only covers the middle intercept makes intercepts = "all" stop.
+  n_coefs <- length(coef(x))
+  mid_only <- length(x$var) && ncol(x$var) < n_coefs
+  v <- as.matrix(if (mid_only) vcov(x) else vcov(x, intercepts = "all"))
+  has_all_intercepts <- ncol(v) == n_coefs
+  if (!has_all_intercepts) {
+    warning("The model only stores the variance of the middle intercept, ",
+            "the other intercepts get NA as std.error")
+  }
+  list(vcov = v, has_all_intercepts = has_all_intercepts)
 }
 
 wrap_unsafe_function <- function(ns, name) 
@@ -152,11 +161,16 @@ utils::globalVariables(c("term",
 
 convert_value_to_term_and_factor <- function(data, model_fit) {
   mf <- prModelFrame(model_fit)
+  # orm names its intercepts "y>=...", which would match a variable called y
+  intercepts <- if (inherits(model_fit, "orm")) {
+    names(coef(model_fit))[seq_len(model_fit$non.slopes)]
+  }
   mutate(data,
          column_term = if_else(str_detect(term, " * "),
                                term,
                                find_best_start_match(needle = term, haystack = colnames(mf) |> 
                                                        str_replace("[a-zA-Z]+\\(([^, ]+).+\\)", "\\1"))),
+         column_term = if_else(term %in% intercepts, NA_character_, column_term),
          column_label = purrr::map_chr(column_term, \(t) if_else(is.null(Hmisc::label(mf[[t]])), t, Hmisc::label(mf[[t]]))),
          # Add the intercept if any
          column_label = if_else(row_number() == 1 & is.na(column_term), term, column_term),
