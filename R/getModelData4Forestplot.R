@@ -27,6 +27,17 @@ getModelData4Forestplot <- function(regr.obj,
                                     exponentiate = exp) |> 
                  structure(source_model = model)) |> 
     purrr::map(function(data) {
+      model <- attr(data, "source_model")
+      if (!inherits(model, "orm") || model$non.slopes == 1) {
+        return(data)
+      }
+
+      # One intercept per level of the outcome, a continuous one has hundreds
+      intercepts <- names(coef(model))[seq_len(model$non.slopes)]
+      data[!(data$term %in% intercepts), , drop = FALSE] |> 
+        structure(source_model = model)
+    }) |> 
+    purrr::map(function(data) {
       if (!is.null(data$column_term)) {
         return(data)
       }

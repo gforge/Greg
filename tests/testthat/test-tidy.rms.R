@@ -182,3 +182,15 @@ test_that("Standard errors match vcov() across rms models", {
     expect_equal(unname(res$std.error), unname(sqrt(diag(as.matrix(v)))))
   }
 })
+
+test_that("Forest plot data leaves out multiple orm intercepts", {
+  fit <- orm(x1 ~ x_multi_fact, data = cov)
+  slopes <- names(coef(fit))[-seq_len(fit$non.slopes)]
+  data <- Greg:::getModelData4Forestplot(list(Ordinal = fit))
+  expect_equal(data$term[!data$is.summary], slopes)
+
+  # The single intercept of a binary outcome stays, as for other models
+  binary_fit <- orm(fstatus ~ x_multi_fact, data = cov)
+  data <- Greg:::getModelData4Forestplot(list(Binary = binary_fit))
+  expect_equal(data$term[!data$is.summary], names(coef(binary_fit)))
+})
