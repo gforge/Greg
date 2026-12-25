@@ -24,7 +24,6 @@ library(Greg)
 library(rms)
 
 data(cancer, package = "survival") # provides `lung`
-lung <- na.omit(lung[, c("time", "status", "age", "sex", "ph.ecog")])
 lung$sex <- factor(lung$sex, levels = 1:2, labels = c("Male", "Female"))
 dd <- datadist(lung); options(datadist = "dd")
 

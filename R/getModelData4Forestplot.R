@@ -49,7 +49,7 @@ getModelData4Forestplot <- function(regr.obj,
         return(data)
       }
       
-      mf <- model.frame(attr(data, "source_model"))
+      mf <- prModelFrame(attr(data, "source_model"))
       for (term in unique(data$column_term)) {
         data <- extend_with_reference_value(model_tidy_data = data,
                                             column_data = mf[[term]],

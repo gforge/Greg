@@ -38,7 +38,13 @@ tidy.rms <- function(x,
                       estimate = coef(x),
                       std.error = sqrt(diag(vcov(x))))
   if (conf.int) {
-    ci <- confint(x, level = conf.level)
+    # rms >= 8 gives lrm fits the "glm" class, so confint() would dispatch to the
+    # profile-likelihood confint.glm(), which fails on rms objects. Use Wald CIs.
+    ci <- if (inherits(x, "lrm")) {
+      stats::confint.default(x, level = conf.level)
+    } else {
+      confint(x, level = conf.level)
+    }
     base_data$conf.low <- ci[,1]
     base_data$conf.high <- ci[,2]
   }
@@ -114,7 +120,7 @@ utils::globalVariables(c("term",
                          "where"))
 
 convert_value_to_term_and_factor <- function(data, model_fit) {
-  mf <- model.frame(model_fit)
+  mf <- prModelFrame(model_fit)
   mutate(data,
          column_term = if_else(str_detect(term, " * "),
                                term,
@@ -141,7 +147,7 @@ convert_value_to_term_and_factor <- function(data, model_fit) {
 }
 
 build_column_label_from_column_term <- function(data, model_fit) {
-  mf <- model.frame(model_fit)
+  mf <- prModelFrame(model_fit)
   get_label <- function(varname) {
     label <- Hmisc::label(mf[[varname]])
     

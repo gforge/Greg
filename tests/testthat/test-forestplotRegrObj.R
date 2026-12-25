@@ -59,3 +59,17 @@ test_that("Basic test for coverage for forestplotRegrObj", {
   expect_equal(ret$is.summary, rep(c(TRUE, FALSE, FALSE), 2))
 })
 
+
+test_that("rms fits with missing data", {
+  cov_na <- cov
+  cov_na$x1[c(3, 17, 42)] <- NA
+  cov_na$fdead <- cov_na$fstatus > 0
+  dd <<- datadist(cov_na)
+  on.exit(dd <<- datadist(cov))
+
+  fit_cph <- cph(Surv(ftime, fstatus == 1) ~ x1 + x2 + x3, data = cov_na)
+  expect_s3_class(forestplotRegrObj(regr.obj = fit_cph), "gforge_forestplot")
+
+  fit_lrm <- lrm(fdead ~ x1 + x2 + x3, data = cov_na)
+  expect_s3_class(forestplotRegrObj(regr.obj = fit_lrm), "gforge_forestplot")
+})

@@ -32,7 +32,7 @@ prForestPlotPrep <- function(regressions,
                      {
                        estimates <- tidy(regression, ...)
                        
-                       labels <- sapply(model.frame(regression), label)
+                       labels <- sapply(prModelFrame(regression), label)
                        estimates <- mutate(
                          estimates,
                          rowname = labels[term],

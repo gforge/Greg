@@ -67,7 +67,7 @@ prFindRownameMatches <- function(rnames, vn, vars) {
 #' @keywords internal
 prExtractOutcomeFromModel <- function(model, mf) {
   if (missing(mf)) {
-    mf <- model.frame(model)
+    mf <- prModelFrame(model)
     outcome <- mf[, names(mf) == deparse(as.formula(model)[[2]])]
   } else {
     outcome <- eval(as.formula(model)[[2]], envir = mf)
@@ -643,4 +643,28 @@ prEnvModelCall <- function(model, what, ...) {
   fastDoCall(what, call_lst,
     envir = model_env
   )
+}
+
+#' Get the model frame for a fit, including rms fits with missing data
+#'
+#' `rms::cph()` stores `na.action` as a list (`nmiss`, `omit`), while
+#' `survival:::model.frame.coxph()` expects the integer vector that
+#' `survival::coxph()` stores, and fails with "invalid argument to unary
+#' operator" when the fit dropped rows. This converts the rms form first.
+#'
+#' @param fit A regression fit
+#' @return data.frame
+#' @importFrom stats model.frame
+#' @keywords internal
+prModelFrame <- function(fit) {
+  if (is.list(fit$na.action) && !is.data.frame(fit$na.action)) {
+    omit <- fit$na.action$omit
+    if (length(omit) > 0) {
+      class(omit) <- "omit"
+    } else {
+      omit <- NULL
+    }
+    fit$na.action <- omit
+  }
+  model.frame(fit)
 }

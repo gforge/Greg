@@ -39,3 +39,20 @@ test_that("Logistic model is equal to pure glm", {
                tolerance = 1e-4)
 })
 
+
+test_that("tidy.rms gives Wald confidence intervals for lrm", {
+  fit <- lrm(fstatus ~ x1 + x_bool_fact + x_multi_fact, data = cov)
+  out <- tidy(fit, conf.int = TRUE, conf.level = 0.9)
+  ci <- stats::confint.default(fit, level = 0.9)
+  expect_equal(out$conf.low, ci[, 1], ignore_attr = TRUE)
+  expect_equal(out$conf.high, ci[, 2], ignore_attr = TRUE)
+})
+
+test_that("tidy.rms handles cph fits with missing data", {
+  cov_na <- cov
+  cov_na$x1[c(2, 11)] <- NA
+  fit <- cph(Surv(ftime, fstatus == 1) ~ x1 + x_bool_fact, data = cov_na)
+  out <- tidy(fit, conf.int = TRUE)
+  expect_equal(out$estimate, coef(fit), ignore_attr = TRUE)
+  expect_false(any(is.na(out$conf.low)))
+})
