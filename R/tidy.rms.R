@@ -34,31 +34,52 @@ tidy.rms <- function(x,
                      exponentiate = FALSE,
                      ...,
                      .add_print_p_and_stat_values = getOption("Greg.tidy_add_p_and_stat_values", default = FALSE)) {
-  base_data <- tibble(term = names(coef(x)),
-                      estimate = coef(x),
-                      std.error = sqrt(diag(vcov(x))))
-  if (conf.int) {
-    # rms >= 8 gives lrm fits the "glm" class, so confint() would dispatch to the
-    # profile-likelihood confint.glm(), which fails on rms objects. Use Wald CIs.
-    ci <- if (inherits(x, "lrm")) {
-      stats::confint.default(x, level = conf.level)
-    } else {
-      confint(x, level = conf.level)
+  coefs <- coef(x)
+  vcov_info <- get_rms_vcov(x)
+  se_diag <- sqrt(diag(vcov_info$vcov))
+  if (!is.null(names(se_diag)) && !is.null(names(coefs))) {
+    missing_terms <- setdiff(names(coefs), names(se_diag))
+    if (!vcov_info$has_all_intercepts) {
+      missing_terms <- setdiff(missing_terms, names(coefs)[seq_len(x$non.slopes)])
     }
-    base_data$conf.low <- ci[,1]
-    base_data$conf.high <- ci[,2]
+    if (length(missing_terms)) {
+      stop("No variance in vcov() for the coefficient(s): ",
+           paste(missing_terms, collapse = ", "))
+    }
+    se_diag <- se_diag[names(coefs)]
+  }
+  base_data <- tibble(term = names(coefs),
+                      estimate = coefs,
+                      std.error = se_diag)
+  if (conf.int) {
+    if (inherits(x, c("lrm", "orm"))) {
+      # Wald intervals. For orm, confint() does not cover all intercepts, and
+      # rms >= 8 gives lrm fits the "glm" class, so confint() would dispatch to
+      # the profile-likelihood confint.glm(), which fails on rms objects.
+      alpha <- (1 - conf.level) / 2
+      crit <- qnorm(c(alpha, 1 - alpha))
+      base_data$conf.low <- base_data$estimate + base_data$std.error * crit[1]
+      base_data$conf.high <- base_data$estimate + base_data$std.error * crit[2]
+    } else {
+      ci <- confint(x, level = conf.level)
+      base_data$conf.low <- ci[,1]
+      base_data$conf.high <- ci[,2]
+    }
   }
   
   ret <- base_data |> 
     convert_value_to_term_and_factor(model_fit = x)
   
   if (.add_print_p_and_stat_values) {
-    print_tibble <- retrieve_rms_print_output_tibble(x) |> 
+    print_intercepts <- inherits(x, "orm") &&
+      vcov_info$has_all_intercepts &&
+      !length(attr(coefs, "intercepts"))
+    print_tibble <- retrieve_rms_print_output_tibble(x, print_intercepts = print_intercepts) |>
       dplyr::rename(p.value = starts_with("Pr("))
     
     ret <- dplyr::left_join(ret,
-                            print_tibble |> dplyr::select(column_term, factor, statistic, `p.value`),
-                            by = c("column_term", "factor"))
+                            print_tibble |> dplyr::select(term, column_term, factor, statistic, `p.value`),
+                            by = c("term", "column_term", "factor"))
     
     if (nrow(ret) != nrow(base_data)) {
       stop("Failed to interpret rms-regression print output")
@@ -97,6 +118,25 @@ tidy.rms <- function(x,
                   `p.value`)
 }
 
+get_rms_vcov <- function(x) {
+  if (!inherits(x, "orm")) {
+    return(list(vcov = as.matrix(vcov(x)), has_all_intercepts = TRUE))
+  }
+
+  # orm's vcov() defaults to intercepts = "mid", returning only the middle intercept,
+  # and sandwich-penalized fits return a Matrix::dgeMatrix where base::diag() fails.
+  # A stored $var that only covers the middle intercept makes intercepts = "all" stop.
+  n_coefs <- length(coef(x))
+  mid_only <- length(x$var) && ncol(x$var) < n_coefs
+  v <- as.matrix(if (mid_only) vcov(x) else vcov(x, intercepts = "all"))
+  has_all_intercepts <- ncol(v) == n_coefs
+  if (!has_all_intercepts) {
+    warning("The model only stores the variance of the middle intercept, ",
+            "the other intercepts get NA as std.error")
+  }
+  list(vcov = v, has_all_intercepts = has_all_intercepts)
+}
+
 wrap_unsafe_function <- function(ns, name) 
 {
   f = getExportedValue(ns, name)
@@ -121,11 +161,16 @@ utils::globalVariables(c("term",
 
 convert_value_to_term_and_factor <- function(data, model_fit) {
   mf <- prModelFrame(model_fit)
+  # orm names its intercepts "y>=...", which would match a variable called y
+  intercepts <- if (inherits(model_fit, "orm")) {
+    names(coef(model_fit))[seq_len(model_fit$non.slopes)]
+  }
   mutate(data,
          column_term = if_else(str_detect(term, " * "),
                                term,
                                find_best_start_match(needle = term, haystack = colnames(mf) |> 
                                                        str_replace("[a-zA-Z]+\\(([^, ]+).+\\)", "\\1"))),
+         column_term = if_else(term %in% intercepts, NA_character_, column_term),
          column_label = purrr::map_chr(column_term, \(t) if_else(is.null(Hmisc::label(mf[[t]])), t, Hmisc::label(mf[[t]]))),
          # Add the intercept if any
          column_label = if_else(row_number() == 1 & is.na(column_term), term, column_term),
@@ -213,7 +258,9 @@ find_best_end_match <- function(needle, haystack) {
 # Not used - parts borrowed from https://stackoverflow.com/questions/47724189/extract-all-model-statistics-from-rms-fits
 #' @importFrom dplyr everything
 #' @importFrom tidyr separate
-retrieve_rms_print_output_tibble <- function(x, precision = getOption("Greg.rms_print_value_precision", default = 6e1)) {
+retrieve_rms_print_output_tibble <- function(x,
+                                             precision = getOption("Greg.rms_print_value_precision", default = 6e1),
+                                             print_intercepts = FALSE) {
   # remember old number formatting function
   # (which would round and transforms p-values to formats like "<0.01")
   old_format_np = rms::formatNP
@@ -233,8 +280,14 @@ retrieve_rms_print_output_tibble <- function(x, precision = getOption("Greg.rms_
   })
   
   # actually print the data and capture it
-  print_out = capture.output(print(x)) |> 
-    str_trim() |> 
+  print_out = capture.output(
+    if (inherits(x, "orm")) {
+      print(x, intercepts = print_intercepts)
+    } else {
+      print(x)
+    }
+  ) |>
+    str_trim() |>
     purrr::discard(\(x) x == "")
   
   
