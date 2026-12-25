@@ -1,5 +1,13 @@
 NEWS for the **Greg** package
 
+Changes for 2.0.4
+-----------------
+* Fixed `forestplotRegrObj()` and `tidy()` failing on `rms::cph()` fits where rows were dropped due to missing data
+* Fixed confidence intervals for `rms::lrm()` fits (used by `forestplotRegrObj()` and `tidy(conf.int = TRUE)`), which failed with rms >= 8 as `lrm` now inherits `glm`; Wald intervals are now used
+* Fixed r-devel CRAN NOTEs (`parallel` moved to Imports, deprecated `structure()` names in tests)
+* Enabled roxygen markdown so that links and code in the help pages render properly
+* Updated README with installation instructions, a quick example and corrected vignette/function names
+
 Changes for 2.0.3
 -----------------
 * Fix documentation links (new CRAN policy)
