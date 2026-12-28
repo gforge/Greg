@@ -2,6 +2,7 @@ NEWS for the **Greg** package
 
 Changes for 2.0.4
 -----------------
+* Fixed `tidy()` for `rms::orm` models (#14)
 * Fixed `forestplotRegrObj()` and `tidy()` failing on `rms::cph()` fits where rows were dropped due to missing data
 * Fixed confidence intervals for `rms::lrm()` fits (used by `forestplotRegrObj()` and `tidy(conf.int = TRUE)`), which failed with rms >= 8 as `lrm` now inherits `glm`; Wald intervals are now used
 * Fixed r-devel CRAN NOTEs (`parallel` moved to Imports, deprecated `structure()` names in tests)
