@@ -48,6 +48,7 @@ Suggests:
     cmprsk,
     survival,
     ggplot2,
+    Matrix,
     rmarkdown,
     rmeta,
     tidyverse
